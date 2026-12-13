@@ -1,0 +1,72 @@
+{
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "https://www.pw-coupon-code.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us.html",
+      "destination": "https://www.pw-coupon-code.com/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us.html",
+      "destination": "https://www.pw-coupon-code.com/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "https://www.pw-coupon-code.com/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions.html",
+      "destination": "https://www.pw-coupon-code.com/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/affiliate-disclosure.html",
+      "destination": "https://www.pw-coupon-code.com/affiliate-disclosure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/index.html",
+      "destination": "https://www.pw-coupon-code.com/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/index.html",
+      "destination": "https://www.pw-coupon-code.com/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "https://www.pw-coupon-code.com/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions/index.html",
+      "destination": "https://www.pw-coupon-code.com/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/affiliate-disclosure/index.html",
+      "destination": "https://www.pw-coupon-code.com/affiliate-disclosure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pw-coupon-code.com"
+        }
+      ],
+      "destination": "https://www.pw-coupon-code.com/:path*",
+      "statusCode": 301
+    }
+  ]
+}

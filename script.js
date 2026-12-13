@@ -12,23 +12,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearFooter = document.getElementById('year-footer');
     if (yearFooter) yearFooter.textContent = today.getFullYear();
 
-    // Intersection Observer for Animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    // Intersection Observer for Progressive Slide-Up Animations (never hides content with opacity: 0)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    if ('IntersectionObserver' in window) {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('animate-init');
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => {
+            // Keep above-the-fold hero elements immediately settled for optimal LCP
+            if (el.closest('.hero') || el.getBoundingClientRect().top <= window.innerHeight) {
+                el.classList.add('visible');
+            } else {
+                el.classList.add('animate-init');
+                observer.observe(el);
             }
         });
-    }, observerOptions);
-
-    const fadeElements = document.querySelectorAll('.fade-up');
-    fadeElements.forEach(el => observer.observe(el));
+    } else {
+        fadeElements.forEach(el => el.classList.add('visible'));
+    }
 
     // ─── Copy Coupon Code Logic ───
     function legacyCopy(text) {
